@@ -1690,7 +1690,9 @@ class Quart(App):
                     ResponseTypes, await self.ensure_async(function)(response)
                 )
 
-        session_ = ctx.session
+        # Use the private attribute to avoid marking the session as
+        # accessed, which would add Vary: Cookie to every response.
+        session_ = ctx._session
         if not self.session_interface.is_null_session(session_):
             await self.ensure_async(self.session_interface.save_session)(
                 self, session_, response
@@ -1720,7 +1722,9 @@ class Quart(App):
                     ResponseTypes, await self.ensure_async(function)(response)
                 )
 
-        session_ = ctx.session
+        # Use the private attribute to avoid marking the session as
+        # accessed, which would add Vary: Cookie to every response.
+        session_ = ctx._session
         if not self.session_interface.is_null_session(session_):
             await self.session_interface.save_session(self, session_, response)
         return response

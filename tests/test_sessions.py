@@ -84,3 +84,25 @@ async def test_secure_cookie_session_interface_save_session_no_access() -> None:
     response = await _save_session(session)
     assert response.headers.get("Set-Cookie") is None
     assert response.headers.get("Vary") is None
+
+
+async def test_no_vary_cookie_when_session_not_accessed() -> None:
+    app = Quart(__name__)
+    app.secret_key = "secret"
+
+    @app.route("/")
+    async def index() -> str:
+        return "ok"
+
+    @app.route("/touch")
+    async def touch() -> str:
+        from quart import session
+
+        return str(session.get("something"))
+
+    client = app.test_client()
+    response = await client.get("/")
+    assert response.headers.get("Vary") is None
+
+    response = await client.get("/touch")
+    assert response.headers["Vary"] == "Cookie"

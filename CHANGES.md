@@ -1,3 +1,8 @@
+## Unreleased
+
+- Do not add `Vary: Cookie` to responses when the session was not
+  accessed. {issue}`480`
+
 ## Version 0.23.1
 
 Released 2026-08-29
